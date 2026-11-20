@@ -7,7 +7,7 @@ Requires at least: 4.0
 Requires PHP: 5.0
 Tested up to: 7.1
 Description: CoverNews is a clean and elegant free WordPress theme that is perfect for online blog and magazine. With the help of block patterns, live customizer options and custom widgets, you can design your website as you like and preview the changes live. This theme is fully responsive that looks beautiful on all the screen sizes from small to large devices. As it includes many useful features that require to build an awesome looking website, you can implement the layout as a personal blog, modern news journals, fashion magazine, travel blogging & magazine, vibrant news sites and more. It is also compatible with Elementor, Gutenberg along with WooCommerce plugin that helps you to integrate an online business with your blog easily. The RTL language supported theme is well optimized that helps to rank your website in the top of search engines and users will get an outstanding support from the team if there will be any difficulties while using the theme. There are a number demos available for this theme so import the one you like and start to build a website. See our demos: https://afthemes.com/products/covernews/#aft-view-starter-sites Videos: https://www.youtube.com/@wpafthemes/ Docs: https://docs.afthemes.com/covernews/
-Version: 7.5.9
+Version: 7.6.1
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: covernews
@@ -1173,11 +1173,13 @@ body.dark .blockspare-social-wrapper .screen-reader-text:visited {
 
 /* Do not show the outline on the skip link target. */
 #content[tabindex="-1"]:focus {outline: 0;}
-.wp-block-comment-content a,.comments-area .comment-content a,.widget_text a,
-.entry-content>[class*="wp-block-"] a:hover,
-.entry-content>:is(ul,ol,p) a:hover,
-.entry-content>:is(ul, ol, h1, h2, h3, h4, h5, h6, p) a {
+.wp-block-comment-content a,.comments-area .comment-content a,.widget_text a,.logged-in-as a,
+.entry-content :is(ul, ol, h1, h2, h3, h4, h5, h6, p) a {
     text-decoration: underline;
+}
+.wp-block-comment-content a:hover,.comments-area .comment-content a:hover,.widget_text a:hover,.logged-in-as a:hover,
+.entry-content :is(ul, ol, h1, h2, h3, h4, h5, h6, p) a:hover{
+    text-decoration: none;
 }
 .entry-content>[class^="wp-block-"] {
     margin-bottom: 20px;
@@ -3263,7 +3265,6 @@ body.dark .site-footer .social-navigation ul li :is(a,a:visited),
 .site-footer a {
     color: #fff;
 }
-.site-footer .wp-block-button.is-style-outline a{color: #fff;border-color:#fff}
 .site-footer .widget .col-details,
 .site-footer .widget figcaption {
     color: #959595;
@@ -3354,22 +3355,12 @@ nav.main-navigation {background: #bb1919;}
 body.dark .read-bg-img {
     background-color: rgba(255, 255, 255, 0.05);
 }
-.wp-element-button,
-.wp-block-button.is-style-fill a {
-    background: #bb1919;
-    border-color: #bb1919;
-    color: #fff;
-}
 .wp-element-button:hover,
 .wp-block-button.is-style-fill a:hover {
     color: #fff;
 }
 .entry-content>[class*="wp-block-"] a.wp-element-button:hover{
     text-decoration: none;
-}
-.wp-block-button.is-style-outline a{
-    border-color: #bb1919;
-    color: #bb1919;
 }
 .secondary-color,button,input[type="button"],input[type="reset"],input[type="submit"],
 .site-content .search-form .search-submit,
@@ -3380,10 +3371,12 @@ body.dark .read-bg-img {
     color: #fff;
 }
 .wp-block-file__button.wp-element-button:hover,
-.wp-block-button.is-style-fill a:hover,
 .wp-block-tag-cloud.is-style-outline a:visited:hover,
 .tagcloud :is(a,a:visited):hover {
     color: #fff;
+}
+.wp-block-button.is-style-outline a {
+    color: inherit;
 }
 body .wp-block-file__button.wp-element-button:hover,
 .wp-block-button.is-style-outline a:hover,
@@ -4148,6 +4141,7 @@ span.header-after {
     margin: 5px 0 13px;
     font-size: 20px;
 }
+.wp-block-latest-posts.wp-block-latest-posts__list li{margin-top:0;}
 #secondary .widget:first-child ul.af-tabs,
 :is(#primary,#secondary) .covernews-widget:first-child .af-tabs.nav-tabs>li>a,
 :is(#primary,#secondary) .widget:first-child .widget-title span {
@@ -4505,6 +4499,8 @@ div#aft-inner-row {display: flex;flex-wrap:wrap;}
 ##gutenberg support
 --------------------------------------------------------------*/
 .widget_text a:not([class]),
+body.default .logged-in-as a,
+body.default .edit-link a,
 body.default .entry-header-details .post-excerpt p a,
 body.default .comment-content a,
 body.default .entry-content>[class*="wp-block-"] a:not([class]),
@@ -4527,8 +4523,8 @@ body.dark .entry-content>[class*="wp-block-"] .wp-block-categories-list.wp-block
 }
 .widget_block a:not([class]),
 .widget_text a:not([class]),
-.entry-content>[class*="wp-block-"] a:not([class]):hover,
-.entry-content> :is(ul, ol, p) a:not([class]):is(:link, :hover) {
+.edit-link a, .entry-meta span.tags-links a,
+.entry-content :is(ul, ol, p) a {
     text-decoration: underline;
 }
 .post-description a:not(.aft-readmore):hover, 
@@ -4536,11 +4532,13 @@ body.dark .entry-content>[class*="wp-block-"] .wp-block-categories-list.wp-block
 .entry-content .wp-block-archives-list.wp-block-archives a:not(.has-text-color), 
 .entry-content .wp-block-latest-posts a:not(.has-text-color), 
 .entry-content .wp-block-categories-list.wp-block-categories a:not(.has-text-color), 
-:is(.wp-block-table,.comment-meta,p.logged-in-as,.post-excerpt,.comment-content) a:hover, 
+:is(.wp-block-table,.comment-meta,.post-excerpt,.comment-content) a:hover, 
+.edit-link a:hover, .entry-meta span.tags-links a:hover,
+.widget_block a:not([class]):hover, 
 .covernews-widget.widget_text a:hover, 
 .entry-content > [class*="wp-block-"] div.is-style-fill a:not(.has-text-color):hover, 
 .entry-content > [class*="wp-block-"].is-style-fill a:not(.has-text-color):hover, 
-.entry-content > :is(ul, ol, p) a:hover {
+.entry-content :is(ul, ol, p) a:hover {
     text-decoration: none;
 }
 .widget_block .social-widget-menu ul li a,
@@ -6649,3 +6647,7 @@ body:is(.default,.dark) .primary-footer .aft-affiliate-box{
 .aft-gate-email {border-color: #cce5ff;}
 .aft-gate-promo {border-color: #ffe8cc;}
 .aft-gate-notice {border-color: #e6e6e6;}
+
+body a.wc-block-components-button{color: #fff;}
+table.wc-block-cart-items tr:last-child th, table.wc-block-cart-items tr:last-child td{border-bottom: none;}
+.dark .wc-block-components-order-summary .wc-block-components-order-summary-item__quantity span {color: #000;}

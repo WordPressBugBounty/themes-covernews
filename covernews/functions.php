@@ -127,45 +127,181 @@ if (!function_exists('covernews_setup')) :
 endif;
 add_action('after_setup_theme', 'covernews_setup');
 
+
+
 /**
- * Enqueue local fonts based on theme options and translation settings.
- * Fully GDPR compliant and optimized to serve assets directly from the theme folder.
+ * ==========================================================================
+ * TYPOGRAPHY ENGINE — GDPR-Compliant Local Fonts
+ * Optimized local font loading for CoverNews
+ * ==========================================================================
+ */
+
+/**
+ * Check whether custom local fonts are enabled.
+ *
+ * @return bool
+ */
+function covernews_is_local_fonts_enabled() {
+	return 'google' === covernews_get_option( 'global_font_family_type' );
+}
+
+/**
+ * Get available local font stylesheets.
+ *
+ * Respect translation settings to determine font availability.
+ *
+ * @return array
+ */
+function covernews_get_local_fonts() {
+	static $fonts = null;
+
+	if ( null !== $fonts ) {
+		return $fonts;
+	}
+
+	$fonts = array();
+
+	if ( ! covernews_is_local_fonts_enabled() ) {
+		return $fonts;
+	}
+
+	// Source Sans Pro for headings.
+	if ( 'off' !== _x( 'on', 'Source Sans Pro font: on or off', 'covernews' ) ) {
+		$fonts['source-sans'] = array(
+			'filename' => 'source-sans.css',
+			'handle'   => 'covernews-font-source-sans',
+		);
+	}
+
+	// Lato for body typography.
+	if ( 'off' !== _x( 'on', 'Lato font: on or off', 'covernews' ) ) {
+		$fonts['lato'] = array(
+			'filename' => 'lato.css',
+			'handle'   => 'covernews-font-lato',
+		);
+	}
+
+	return $fonts;
+}
+
+/**
+ * Enqueue local font stylesheets on the frontend.
  *
  * @since 1.0.0
  */
 function covernews_enqueue_local_fonts() {
-	// Check if the user has selected Google Fonts (now served locally)
-	$global_font_family_type = covernews_get_option( 'global_font_family_type' );
-	if ( 'google' !== $global_font_family_type ) {
-		return; // Don't load anything if using system fonts
+	$fonts = covernews_get_local_fonts();
+
+	if ( empty( $fonts ) ) {
+		return;
 	}
 
-	// Use theme version for automatic cache-busting on updates
+	$base_url      = get_theme_file_uri( '/assets/fonts/css/' );
 	$theme_version = wp_get_theme()->get( 'Version' );
 
-	// Enqueue Source Sans CSS if not disabled by translators
-	if ( 'off' !== _x( 'on', 'Source Sans Pro font: on or off', 'covernews' ) ) {
+	foreach ( $fonts as $font ) {
 		wp_enqueue_style(
-			'covernews-source-sans',
-			get_theme_file_uri( '/assets/fonts/css/source-sans.css' ),
+			$font['handle'],
+			$base_url . $font['filename'],
 			array(),
-			$theme_version,
-			'all'
-		);
-	}
-
-	// Enqueue Lato CSS if not disabled by translators
-	if ( 'off' !== _x( 'on', 'Lato font: on or off', 'covernews' ) ) {
-		wp_enqueue_style(
-			'covernews-lato',
-			get_theme_file_uri( '/assets/fonts/css/lato.css' ),
-			array(),
-			$theme_version,
-			'all'
+			$theme_version
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'covernews_enqueue_local_fonts' );
+add_action( 'wp_enqueue_scripts', 'covernews_enqueue_local_fonts', 1 );
+
+/**
+ * Enqueue local editor fonts for Gutenberg block editor layouts.
+ *
+ * Synchronize editor typography with frontend font settings.
+ *
+ * @since 1.0.0
+ */
+function covernews_enqueue_block_editor_fonts() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	if ( ! $screen || ! method_exists( $screen, 'is_block_editor' ) || ! $screen->is_block_editor() ) {
+		return;
+	}
+
+	$fonts = covernews_get_local_fonts();
+
+	$font_stack    = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif";
+	$body_font     = $font_stack;
+	$heading_font  = $font_stack;
+	$theme_version = wp_get_theme()->get( 'Version' );
+	$base_url      = get_theme_file_uri( '/assets/fonts/css/' );
+
+	// Load Lato for body typography.
+	if ( isset( $fonts['lato'] ) ) {
+		$body_font = "'Lato', {$font_stack}";
+
+		wp_enqueue_style(
+			'covernews-editor-font-lato',
+			$base_url . $fonts['lato']['filename'],
+			array(),
+			$theme_version
+		);
+	}
+
+	// Load Source Sans Pro for heading typography.
+	if ( isset( $fonts['source-sans'] ) ) {
+		$heading_font = "'Source Sans Pro', {$font_stack}";
+
+		wp_enqueue_style(
+			'covernews-editor-font-source-sans',
+			$base_url . $fonts['source-sans']['filename'],
+			array(),
+			$theme_version
+		);
+	}
+
+	// Register inline editor typography styles.
+	wp_register_style( 'covernews-editor-typography', false, array(), $theme_version );
+	wp_enqueue_style( 'covernews-editor-typography' );
+
+	$inline_css = "
+		/* Body typography. */
+		body.editor-styles-wrapper,
+		.editor-styles-wrapper .wp-block {
+			font-family: {$body_font};
+			line-height: 1.6;
+		}
+
+		/* Heading typography. */
+		.editor-post-title__input,
+		.editor-styles-wrapper h1,
+		.editor-styles-wrapper h2,
+		.editor-styles-wrapper h3,
+		.editor-styles-wrapper h4,
+		.editor-styles-wrapper h5,
+		.editor-styles-wrapper h6,
+		.editor-styles-wrapper .wp-block-heading {
+			font-family: {$heading_font};
+		}
+
+		/* Match frontend content typography. */
+		.editor-styles-wrapper {
+			font-size: 18px;
+		}
+
+		/* Match frontend link underline style. */
+		.editor-styles-wrapper p a,
+		.editor-styles-wrapper .wp-block-table a,
+		.editor-styles-wrapper .wp-block-list a,
+		.editor-styles-wrapper .wp-block-quote a,
+		.editor-styles-wrapper .wp-block-heading a,
+		.editor-styles-wrapper .wp-block-paragraph a,
+		.editor-styles-wrapper .wp-block-code a,
+		.editor-styles-wrapper .wp-block-preformatted a {
+			border-bottom: 2px solid;
+			text-decoration: none;
+		}
+	";
+
+	wp_add_inline_style( 'covernews-editor-typography', $inline_css );
+}
+add_action( 'enqueue_block_editor_assets', 'covernews_enqueue_block_editor_fonts' );
 
 
 
