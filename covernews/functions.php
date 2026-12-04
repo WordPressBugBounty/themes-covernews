@@ -128,7 +128,6 @@ endif;
 add_action('after_setup_theme', 'covernews_setup');
 
 
-
 /**
  * ==========================================================================
  * TYPOGRAPHY ENGINE — GDPR-Compliant Local Fonts
