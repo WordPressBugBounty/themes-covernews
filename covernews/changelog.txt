@@ -1,3 +1,22 @@
+### 7.8.0 - Dec 30, 2026
+* Added comprehensive theme.json support for enhanced global customization of layouts, colors, backgrounds, spacing, typography, text shadows, dimensions, borders, and design presets.
+* Added integrated dashboard translation support for the theme, bundled plugins, and WordPress admin dashboard.
+* Added author archive page compatibility with WP Post Author Pro, including support for displaying the author box at the top of author archive pages.
+
+* Improved local font loading for better performance and font management.
+* Improved font family loading and integration within the WordPress block editor.
+* Improved WooCommerce styling and visual consistency across theme elements.
+* Improved button designs and styling for a more consistent user experience.
+* Improved link and custom color options, including hover color customization.
+* Improved CSS compatibility by resolving issues with the `:is()` selector.
+
+### 7.6.0 - Nov 20, 2026
+* Improved dynamic local font loading for better performance and GDPR compliance.
+* Improved Gutenberg editor typography to match frontend font settings.
+* Improved translation and language file support.
+* Optimized theme styles and CSS.
+* Updated theme documentation and readme.
+
 ### 7.5.0 - Sep 17, 2026
 * Added support for displaying author images in featured news and header post blocks.
 * Added Author Icon Options support for featured banner news blocks.

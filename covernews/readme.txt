@@ -2,7 +2,7 @@
 
 Contributors: AF themes
 Tested up to: 7.2
-Stable tag: 7.7.2
+Stable tag: 7.8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: news, blog, entertainment, one-column, two-columns, three-columns, four-columns, grid-layout, block-patterns, block-styles, left-sidebar, right-sidebar, custom-header, flexible-header, custom-background, custom-logo, custom-menu, custom-colors, featured-images, full-width-template, post-formats, rtl-language-support, footer-widgets, translation-ready, theme-options, threaded-comments
@@ -37,6 +37,19 @@ CoverNews includes support for Infinite Scroll in Jetpack.
 
 
 == Change-log ==
+= 7.0.0 - Dec 30, 2026 =
+* Added comprehensive theme.json support for enhanced global customization of layouts, colors, backgrounds, spacing, typography, text shadows, dimensions, borders, and design presets.
+* Added integrated dashboard translation support for the theme, bundled plugins, and WordPress admin dashboard.
+* Added author archive page compatibility with WP Post Author Pro, including support for displaying the author box at the top of author archive pages.
+
+* Improved local font loading for better performance and font management.
+* Improved font family loading and integration within the WordPress block editor.
+* Improved WooCommerce styling and visual consistency across theme elements.
+* Improved button designs and styling for a more consistent user experience.
+* Improved link and custom color options, including hover color customization.
+* Improved CSS compatibility by resolving issues with the `:is()` selector.
+
+
 
 = 7.6.0 - Nov 20, 2026 =
 * Improved dynamic local font loading for better performance and GDPR compliance.

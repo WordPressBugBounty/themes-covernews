@@ -450,6 +450,7 @@ if (!class_exists('AF_themes_info')) {
           'block_patterns' => get_template_directory_uri() . '/admin-dashboard/assets/images/block-patterns.jpg',
           'template_kits' => get_template_directory_uri() . '/admin-dashboard/assets/images/template-kits.jpg',
           'af_companion' => get_template_directory_uri() . '/admin-dashboard/assets/images/af-companion.png',
+          'af_translate' => get_template_directory_uri() . '/admin-dashboard/assets/images/af-translate.png',
           'can_manage_options' => current_user_can('manage_options'),
 
 
@@ -537,6 +538,7 @@ if (!class_exists('AF_themes_info')) {
       require_once  get_template_directory() . '/admin-dashboard/rest-api/class-admin-notice.php';
       require_once  get_template_directory() . '/admin-dashboard/rest-api/class-ajaxcall.php';
       require_once get_template_directory() . '/admin-dashboard/class-af-companion.php';
+      require_once get_template_directory() . '/admin-dashboard/class-af-translate.php';
     }
 
     public function covernews_get_plugins_list_data()

@@ -17,7 +17,7 @@ get_header(); ?>
                         if (have_posts()) : ?>
 
                             <header class="header-title-wrapper1">
-                                <?php
+                                 <?php
                     if ( is_author() && function_exists( 'awpa_get_author_archive_profile' ) ) {
                         awpa_get_author_archive_profile();
                     } else {
